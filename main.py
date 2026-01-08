@@ -151,9 +151,9 @@ st.markdown("""
 
 # Sidebar with company logo and analysis buttons
 with st.sidebar:
-    st.image("company.png")
-    st.markdown("<h3 style='text-align: center;'>Demand Forecasting</h3>", unsafe_allow_html=True)
-    st.write("Explore demand forecasts and analyze data using the options below.")
+    # # st.image("company.png")
+    # st.markdown("<h3 style='text-align: center;'>Demand Forecasting</h3>", unsafe_allow_html=True)
+    # st.write("Explore demand forecasts and analyze data using the options below.")
     
     # Analysis buttons
     st.markdown("### 📊 Analysis Tools")
@@ -248,17 +248,19 @@ if uploaded_file is not None:
         # Sidebar analysis: Correlation Analysis
         if show_correlation:
             st.markdown("<h2>🔗 Correlation Analysis</h2>", unsafe_allow_html=True)
-            corr_matrix = filtered_df[numerical_columns].corr()
-            fig = px.heatmap(corr_matrix, text_auto=True, color_continuous_scale='RdBu_r', 
-                            title="Correlation Matrix of Numerical Features")
-            st.plotly_chart(fig, use_container_width=True)
+            pass
+            # corr_matrix = filtered_df[numerical_columns].corr()
+            # fig = px.heatmap(corr_matrix, text_auto=True, color_continuous_scale='RdBu_r', 
+            #                 title="Correlation Matrix of Numerical Features")
+            # st.plotly_chart(fig, use_container_width=True)
         
         # Sidebar analysis: Data Distribution
         if show_distribution:
             st.markdown("<h2>📈 Data Distribution</h2>", unsafe_allow_html=True)
-            for col in numerical_columns:
-                fig = px.histogram(filtered_df, x=col, nbins=30, title=f"Distribution of {col}")
-                st.plotly_chart(fig, use_container_width=True)
+            pass
+            # for col in numerical_columns:
+            #     fig = px.histogram(filtered_df, x=col, nbins=30, title=f"Distribution of {col}")
+            #     st.plotly_chart(fig, use_container_width=True)
         
         # Sidebar analysis: Detected Anomalies
         if show_anomalies:
